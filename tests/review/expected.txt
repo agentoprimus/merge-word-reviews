@@ -1,0 +1,291 @@
+=== same-comment-twice-in-one-copy
+<w:p><w:commentRangeStart w:id="0"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p><w:p><w:commentRangeStart w:id="1"/><w:r><w:t>Two</w:t></w:r><w:commentRangeEnd w:id="1"/><w:r><w:commentReference w:id="1"/></w:r></w:p>
+comment <w:id="0" "Anna" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>OK</w:t></w:r></w:p>
+comment <w:id="1" "Anna" "day 1" w:initials="X"><w:p w14:paraId="10000002"><w:r><w:t>OK</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+<w15:commentEx w15:paraId="10000002" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":2,"resolved":0,"twice":0}]
+
+=== anonymous-undated-comments-two-people
+<w:p><w:commentRangeStart w:id="0"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p><w:p><w:commentRangeStart w:id="1"/><w:r><w:t>Two</w:t></w:r><w:commentRangeEnd w:id="1"/><w:r><w:commentReference w:id="1"/></w:r></w:p>
+comment <w:id="0" "Author" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>Delete this</w:t></w:r></w:p>
+comment <w:id="1" "Author" w:initials="X"><w:p w14:paraId="10000002"><w:r><w:t>Delete this</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+<w15:commentEx w15:paraId="10000002" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":1,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":0,"comments":1,"resolved":0,"twice":0}]
+list:  | Author | The name “Author” is used in 2 copies. If these are different people, you can’t tell them apart in the result: copy1.docx, copy2.docx | 
+
+=== reply-to-second-of-identical
+<w:p><w:commentRangeStart w:id="0"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p><w:p><w:commentRangeStart w:id="1"/><w:commentRangeStart w:id="2"/><w:r><w:t>Two</w:t></w:r><w:commentRangeEnd w:id="2"/><w:r><w:commentReference w:id="2"/></w:r><w:commentRangeEnd w:id="1"/><w:r><w:commentReference w:id="1"/></w:r></w:p>
+comment <w:id="0" "Anna" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>OK</w:t></w:r></w:p>
+comment <w:id="1" "Anna" "day 1" w:initials="X"><w:p w14:paraId="10000002"><w:r><w:t>OK</w:t></w:r></w:p>
+comment <w:id="2" "Bert" "day 2" w:initials="X"><w:p w14:paraId="10000003"><w:r><w:t>why?</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+<w15:commentEx w15:paraId="10000002" w15:done="0"/>
+<w15:commentEx w15:paraId="10000003" w15:paraIdParent="10000002" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":3,"resolved":0,"twice":0}]
+
+=== original-comment-resolved-in-copy
+<w:p><w:commentRangeStart w:id="0"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p>
+comment <w:id="0" "Boss" "day 1" w:initials="X"><w:p w14:paraId="20000000"><w:r><w:t>check</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="20000000" w15:done="1"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":0,"resolved":1,"twice":0}]
+
+=== original-comment-deleted-in-copy
+<w:p><w:commentRangeStart w:id="0"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p>
+comment <w:id="0" "Boss" "day 1" w:initials="X"><w:p w14:paraId="20000000"><w:r><w:t>check</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="20000000" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx |  | The comment “check” by Boss was deleted. In the result it is still there. | 
+
+=== original-comment-edited-in-copy
+<w:p><w:commentRangeStart w:id="0"/><w:commentRangeStart w:id="1"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r><w:commentRangeEnd w:id="1"/><w:r><w:commentReference w:id="1"/></w:r></w:p>
+comment <w:id="0" "Boss" "day 1" w:initials="X"><w:p w14:paraId="20000000"><w:r><w:t>check</w:t></w:r></w:p>
+comment <w:id="1" "Boss" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>check it</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="20000000" w15:done="0"/>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":1,"resolved":0,"twice":0}]
+list: copy1.docx | Boss | A comment of the original was changed from “check” to “check it”. Both are in the result. | 
+
+=== B-deletes-As-insertion
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Anna" "day 1"><w:del "Bert" "day 2"><w:r><w:delText>big </w:delText></w:r></w:del></w:ins><w:r><w:t>two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":1,"comments":0,"resolved":0,"twice":1}]
+
+=== B-deletes-part-of-As-insertion
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t>big </w:t></w:r></w:ins><w:ins "Anna" "day 1"><w:del "Bert" "day 2"><w:r><w:delText>red </w:delText></w:r></w:del></w:ins><w:r><w:t>two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":1,"comments":0,"resolved":0,"twice":2}]
+
+=== B-inserts-inside-As-insertion
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t>big </w:t></w:r></w:ins><w:ins "Bert" "day 2"><w:r><w:t>dark </w:t></w:r></w:ins><w:ins "Anna" "day 1"><w:r><w:t>red </w:t></w:r></w:ins><w:r><w:t>two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":2}]
+
+=== B-inserts-before-As-insertion
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Bert" "day 2"><w:r><w:t>very </w:t></w:r></w:ins><w:ins "Anna" "day 1"><w:r><w:t>big </w:t></w:r></w:ins><w:r><w:t>two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":1}]
+
+=== chain-of-three
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t>a </w:t></w:r></w:ins><w:ins "Bert" "day 2"><w:r><w:t>b </w:t></w:r></w:ins><w:ins "Cleo" "day 2"><w:r><w:t>c </w:t></w:r></w:ins><w:r><w:t>two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":1},{"file":"copy3.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":2}]
+
+=== B-on-A-undated
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Author"><w:r><w:t>big </w:t></w:r></w:ins><w:r><w:t>two</w:t></w:r><w:ins "Author"><w:r><w:t> end</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":1}]
+list: copy2.docx | Author | The same text is inserted at the same place under the same name in another copy. It is taken once: “big ” | One two
+list:  | Author | The name “Author” is used in 2 copies. If these are different people, you can’t tell them apart in the result: copy1.docx, copy2.docx | 
+
+=== later-version-same-minute
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t>big </w:t></w:r></w:ins><w:ins "Anna" "day 1"><w:r><w:t>and red </w:t></w:r></w:ins><w:r><w:t>two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":1}]
+list: copy2.docx | Anna | “Anna” has a longer text with the same time at this place in one copy than in another. The common part is taken once. In this copy: “big and red ” | One two
+list:  | Anna | The name “Anna” is used in 2 copies. If these are different people, you can’t tell them apart in the result: copy1.docx, copy2.docx | 
+
+=== later-version-same-minute-masked
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t>big </w:t></w:r></w:ins><w:ins "Anna" "day 1"><w:r><w:t>and red </w:t></w:r></w:ins><w:r><w:t>two</w:t></w:r></w:p><w:p><w:r><w:t>X</w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t>12345678901234567890</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":1}]
+list: copy2.docx | Anna | “Anna” has a longer text with the same time at this place in one copy than in another. The common part is taken once. In this copy: “big and red ” | One two
+list:  | Anna | The name “Anna” is used in 2 copies. If these are different people, you can’t tell them apart in the result: copy1.docx, copy2.docx | 
+
+=== inserted-paragraph-before-table
+<w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr><w:r><w:t>One</w:t></w:r></w:p><w:p><w:ins "Anna" "day 1"><w:r><w:t>New paragraph</w:t></w:r></w:ins></w:p><w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="100"/></w:tblGrid><w:tr><w:tc><w:tcPr/><w:p><w:r><w:t>cell</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>End</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+
+=== deletion-by-B-in-row-inserted-by-A
+<w:p><w:r><w:t>One</w:t></w:r></w:p><w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="100"/></w:tblGrid><w:tr><w:tc><w:tcPr/><w:p><w:r><w:t>cell</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>End</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | inserted table row: “keep   bert text” | 
+list: copy1.docx | Bert | deletion in an inserted table row: “drop” | 
+list: copy1.docx | Bert | insertion in an inserted table row: “ bert text” | 
+
+=== inserted-hyperlink
+<w:p><w:r><w:t>One</w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t> link</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | address of an inserted link: “http://x.example” | One
+
+=== inserted-section-break
+<w:p><w:r><w:t>One</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr></w:p><w:p><w:r><w:t>Two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | inserted section break (in the result it is a paragraph break) | Two
+
+=== inserted-numbered-paragraph
+<w:p><w:r><w:t>One</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr><w:ins "Anna" "day 1"><w:r><w:t>Item</w:t></w:r></w:ins></w:p><w:p><w:r><w:t>Two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | numbering or bullet of an inserted paragraph | Two
+
+=== untracked-header-and-footnote
+<w:p><w:r><w:t>One</w:t></w:r><w:r><w:footnoteReference w:id="1"/></w:r><w:ins "Anna" "day 1"><w:r><w:t> x</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx |  | The text of a header differs from the original without a tracked change. In the original: “Draft”. In the copy: “FINAL”. | 
+list: copy1.docx |  | The text of a footnote differs from the original without a tracked change. In the original: “old note”. | 
+
+=== comment-over-table-and-paragraphs
+<w:p><w:commentRangeStart w:id="0"/><w:r><w:t>One</w:t></w:r></w:p><w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="100"/></w:tblGrid><w:tr><w:tc><w:tcPr/><w:p><w:r><w:t>cell</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>End</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p>
+comment <w:id="0" "Anna" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>all</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":1,"resolved":0,"twice":0}]
+
+=== repeated-paragraphs-untracked
+<w:p><w:r><w:t>Yes</w:t></w:r></w:p><w:p><w:r><w:t>Yes</w:t></w:r></w:p><w:p><w:commentRangeStart w:id="0"/><w:r><w:t>Yes</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p><w:p><w:r><w:t>End</w:t></w:r></w:p>
+comment <w:id="0" "Anna" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>third</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":1,"resolved":0,"twice":0}]
+list: copy1.docx |  | The text of this paragraph differs from the original without a tracked change: “YES!” | YES!
+list: copy1.docx |  | This paragraph of the original is missing or different in the copy, without a tracked change: “Yes” | 
+
+=== reply-to-original-comment
+<w:p><w:commentRangeStart w:id="0"/><w:commentRangeStart w:id="1"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r><w:commentRangeEnd w:id="1"/><w:r><w:commentReference w:id="1"/></w:r></w:p>
+comment <w:id="0" "Boss" "day 1" w:initials="X"><w:p w14:paraId="20000000"><w:r><w:t>check</w:t></w:r></w:p>
+comment <w:id="1" "Anna" "day 2" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>done</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="20000000" w15:done="0"/>
+<w15:commentEx w15:paraId="10000001" w15:paraIdParent="20000000" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":1,"resolved":0,"twice":0}]
+
+=== both-delete-same
+<w:p><w:r><w:t>One</w:t></w:r><w:del "Anna" "day 1"><w:r><w:delText> two</w:delText></w:r></w:del></w:p>
+counts [{"file":"copy1.docx","inserted":0,"deleted":1,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy2.docx | Bert | deleted, but already deleted by somebody else, so it is marked only once: “ two” | One two
+
+=== inserted-paragraph-at-end-of-cell
+<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="100"/></w:tblGrid><w:tr><w:tc><w:tcPr/><w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr><w:r><w:t>a</w:t></w:r></w:p><w:p><w:ins "Anna" "day 1"><w:r><w:t>new</w:t></w:r></w:ins></w:p></w:tc><w:tc><w:tcPr/><w:p><w:r><w:t>b</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>End</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+
+=== inserted-paragraph-at-end-of-body
+<w:p><w:r><w:t>One</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr><w:r><w:t>Two</w:t></w:r></w:p><w:p><w:ins "Anna" "day 1"><w:r><w:t>new last</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+
+=== inserted-table-between
+<w:p><w:r><w:t>One</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr></w:p><w:p><w:r><w:t>Two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | inserted table row: “cell” | 
+
+=== comment-in-inserted-row
+<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="100"/></w:tblGrid><w:tr><w:tc><w:tcPr/><w:p><w:r><w:t>a</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>End</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | inserted table row: “cell” | 
+list: copy1.docx | Bert | comment: “in row” | 
+
+=== moved-paragraph
+<w:p><w:pPr><w:rPr><w:del "Anna" "day 1"/></w:rPr></w:pPr><w:del "Anna" "day 1"><w:r><w:delText>One</w:delText></w:r></w:del></w:p><w:p><w:r><w:t>Two</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr><w:ins "Anna" "day 1"><w:r><w:t>One</w:t></w:r></w:ins></w:p><w:p><w:r><w:t>Three</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":2,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx |  | Moved text is shown as a deletion and an insertion. | One
+list: copy1.docx |  | Moved text is shown as a deletion and an insertion. | Three
+
+=== inline-sdt-insert-inside-and-break
+<w:p><w:r><w:t>X </w:t></w:r><w:sdt><w:sdtPr><w:id w:val="5"/></w:sdtPr><w:sdtContent><w:r><w:t>field</w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t> MORE</w:t></w:r></w:ins><w:r><w:t> text</w:t></w:r></w:sdtContent></w:sdt><w:ins "Anna" "day 1"><w:r><w:t> ATEND</w:t></w:r></w:ins><w:r><w:t> Y</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+
+=== inserted-content-control
+<w:p><w:r><w:t>X</w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t>controlled</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | content control around inserted text | X
+
+=== insert-ref-field
+<w:p><w:r><w:t>X</w:t></w:r><w:ins "Anna" "day 1"><w:r><w:fldChar w:fldCharType="begin"/></w:r></w:ins><w:ins "Anna" "day 1"><w:r><w:instrText> REF a </w:instrText></w:r></w:ins><w:ins "Anna" "day 1"><w:r><w:fldChar w:fldCharType="separate"/></w:r></w:ins><w:ins "Anna" "day 1"><w:r><w:t>3</w:t></w:r></w:ins><w:ins "Anna" "day 1"><w:r><w:fldChar w:fldCharType="end"/></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+
+=== untracked-field-update
+<w:p><w:r><w:t>Page </w:t></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText> PAGEREF x </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>3</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:t> here</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx |  | The text of this paragraph differs from the original without a tracked change, so its changes and comments could not be placed: “Page ￼￼￼4￼ here” | Page ￼￼￼4￼ here
+list: copy1.docx | Anna | inserted: “ add” | Page ￼￼￼4￼ here
+list: copy1.docx |  | This paragraph of the original is missing or different in the copy, without a tracked change: “Page ￼￼￼3￼ here” | 
+
+=== delete-whole-link-field
+<w:p><w:r><w:t>See </w:t></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText> HYPERLINK "http://x" </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:del "Anna" "day 1"><w:r><w:delText>site</w:delText></w:r></w:del><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:t> now</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":0,"deleted":1,"comments":0,"resolved":0,"twice":0}]
+
+=== same-comment-on-copy-resolved-later
+<w:p><w:commentRangeStart w:id="0"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p><w:p><w:r><w:t>Two</w:t></w:r></w:p>
+comment <w:id="0" "Anna" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>q</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="10000001" w15:done="1"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":1,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":0,"comments":0,"resolved":1,"twice":1}]
+
+=== one-comment-whole-paragraph-inserted
+<w:p><w:r><w:t>One</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr><w:commentRangeStart w:id="0"/><w:ins "Anna" "day 1"><w:r><w:t>mid</w:t></w:r></w:ins><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p><w:p><w:r><w:t>Two</w:t></w:r></w:p>
+comment <w:id="0" "Anna" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>q</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":1,"resolved":0,"twice":0}]
+
+=== text-box-insert
+<w:p><w:r><w:t>X</w:t></w:r><w:r><w:pict><w:txbxContent><w:p><w:r><w:t>box</w:t></w:r></w:p></w:txbxContent></w:pict></w:r><w:ins "Anna" "day 1"><w:r><w:t> after</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | insertion in a text box, an equation or another special place: “more” | 
+
+=== last-paragraph-section-delete-mark
+<w:p><w:pPr><w:rPr><w:del "Anna" "day 1"/></w:rPr><w:sectPr/></w:pPr><w:del "Anna" "day 1"><w:r><w:delText>One</w:delText></w:r></w:del></w:p><w:p><w:r><w:t>Two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":0,"deleted":2,"comments":0,"resolved":0,"twice":0}]
+
+=== base-identical-comments-ids-collide
+<w:p><w:commentRangeStart w:id="5"/><w:commentRangeStart w:id="6"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="5"/><w:r><w:commentReference w:id="5"/></w:r><w:commentRangeEnd w:id="6"/><w:r><w:commentReference w:id="6"/></w:r></w:p><w:p><w:commentRangeStart w:id="3"/><w:commentRangeStart w:id="7"/><w:r><w:t>Two</w:t></w:r><w:commentRangeEnd w:id="3"/><w:r><w:commentReference w:id="3"/></w:r><w:commentRangeEnd w:id="7"/><w:r><w:commentReference w:id="7"/></w:r><w:ins "Anna" "day 1"><w:r><w:t>x</w:t></w:r></w:ins></w:p>
+comment <w:id="5" "B" "day 1" w:initials="X"><w:p w14:paraId="20000005"><w:r><w:t>OK</w:t></w:r></w:p>
+comment <w:id="3" "B" "day 1" w:initials="X"><w:p w14:paraId="20000003"><w:r><w:t>OK</w:t></w:r></w:p>
+comment <w:id="6" "A" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>n1</w:t></w:r></w:p>
+comment <w:id="7" "A" "day 1" w:initials="X"><w:p w14:paraId="10000002"><w:r><w:t>n2</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="20000005" w15:done="0"/>
+<w15:commentEx w15:paraId="20000003" w15:done="0"/>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+<w15:commentEx w15:paraId="10000002" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":0,"comments":2,"resolved":0,"twice":0}]
+
+=== header-added-text
+<w:p><w:r><w:t>One</w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t> x</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx |  | The text of a header differs from the original without a tracked change. In the original: “Draft”. In the copy: “Draft version 2, confidential”. | 
+
+=== footnote-added-text
+<w:p><w:r><w:t>One</w:t></w:r><w:r><w:footnoteReference w:id="1"/></w:r><w:ins "Anna" "day 1"><w:r><w:t> x</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx |  | The text of a footnote differs from the original without a tracked change. In the original: “see page 3”. | 
+
+=== break-in-content-control-in-chain
+<w:p><w:r><w:t>X </w:t></w:r><w:sdt><w:sdtPr><w:id w:val="5"/></w:sdtPr><w:sdtContent><w:r><w:t>field</w:t></w:r><w:r><w:t> text</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t> Y</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":1}]
+list: copy1.docx | Anna | inserted paragraph break inside a content control or another special place | X field text Y
+
+=== break-inside-simple-field-chain
+<w:p><w:r><w:t>X </w:t></w:r><w:fldSimple w:instr="REF a"><w:r><w:t>field</w:t></w:r><w:r><w:t> text</w:t></w:r></w:fldSimple></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":1}]
+list: copy1.docx | Anna | inserted paragraph break inside a content control or another special place | X field text
+
+=== heading-inserted-before-table
+<w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/></w:rPr></w:pPr><w:r><w:t>One</w:t></w:r></w:p><w:p><w:ins "Anna" "day 1"><w:r><w:t>Item</w:t></w:r></w:ins></w:p><w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="100"/></w:tblGrid><w:tr><w:tc><w:tcPr/><w:p><w:r><w:t>cell</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>End</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx | Anna | settings of an inserted paragraph before a table or at the end of a table cell | 
+
+=== paragraph-replaced-before-table
+<w:p><w:r><w:t>Zero</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:ins "Anna" "day 1"/><w:del "Anna" "day 1"/></w:rPr></w:pPr><w:del "Anna" "day 1"><w:r><w:delText>One</w:delText></w:r></w:del></w:p><w:p><w:ins "Anna" "day 1"><w:r><w:t>New</w:t></w:r></w:ins></w:p><w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="100"/></w:tblGrid><w:tr><w:tc><w:tcPr/><w:p><w:r><w:t>cell</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>End</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":1,"comments":0,"resolved":0,"twice":0}]
+
+=== original-comment-edited-with-reply
+<w:p><w:commentRangeStart w:id="0"/><w:commentRangeStart w:id="1"/><w:commentRangeStart w:id="2"/><w:r><w:t>One</w:t></w:r><w:commentRangeEnd w:id="1"/><w:r><w:commentReference w:id="1"/></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r><w:commentRangeEnd w:id="2"/><w:r><w:commentReference w:id="2"/></w:r></w:p>
+comment <w:id="0" "Boss" "day 1" w:initials="X"><w:p w14:paraId="20000000"><w:r><w:t>check</w:t></w:r></w:p>
+comment <w:id="1" "Eve" "day 1" w:initials="X"><w:p w14:paraId="20000001"><w:r><w:t>yes</w:t></w:r></w:p>
+comment <w:id="2" "Boss" "day 1" w:initials="X"><w:p w14:paraId="10000001"><w:r><w:t>check it</w:t></w:r></w:p>
+<w15:commentEx w15:paraId="20000000" w15:done="0"/>
+<w15:commentEx w15:paraId="20000001" w15:paraIdParent="20000000" w15:done="0"/>
+<w15:commentEx w15:paraId="10000001" w15:done="0"/>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":1,"resolved":0,"twice":0}]
+list: copy1.docx | Boss | A comment of the original was changed from “check” to “check it”. Both are in the result. | 
+
+=== two-undated-people-same-short-text
+<w:p><w:r><w:t>One </w:t></w:r><w:ins "Author"><w:r><w:t>not </w:t></w:r></w:ins><w:ins "Author"><w:r><w:t>not really </w:t></w:r></w:ins><w:r><w:t>two</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy2.docx | Author | There is another text by “Author” with the same time at this place in another copy. Both are in the result: “not really ” | One two
+list:  | Author | The name “Author” is used in 2 copies. If these are different people, you can’t tell them apart in the result: copy1.docx, copy2.docx | 
+
+=== two-people-same-name-minute-prefix
+<w:p><w:r><w:t>Pay </w:t></w:r><w:ins "Author" "day 1"><w:r><w:t>10</w:t></w:r></w:ins><w:ins "Author" "day 1"><w:r><w:t>0</w:t></w:r></w:ins><w:r><w:t> euro</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":1,"deleted":0,"comments":0,"resolved":0,"twice":1}]
+list: copy2.docx | Author | “Author” has a longer text with the same time at this place in one copy than in another. The common part is taken once. In this copy: “100” | Pay  euro
+list:  | Author | The name “Author” is used in 2 copies. If these are different people, you can’t tell them apart in the result: copy1.docx, copy2.docx | 
+
+=== inserted-picture-chain
+<w:p><w:r><w:t>One</w:t></w:r><w:ins "Anna" "day 1"><w:r><w:t> cap</w:t></w:r></w:ins></w:p>
+counts [{"file":"copy1.docx","inserted":2,"deleted":0,"comments":0,"resolved":0,"twice":0},{"file":"copy2.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":2}]
+list: copy1.docx | Anna | inserted picture or object | One
+
+=== style-only-in-copy
+<w:p><w:r><w:t>One</w:t></w:r></w:p>
+counts [{"file":"copy1.docx","inserted":0,"deleted":0,"comments":0,"resolved":0,"twice":0}]
+list: copy1.docx |  | The text of this paragraph differs from the original without a tracked change, so its changes and comments could not be placed: “” | 
+list: copy1.docx | Anna | inserted: “H” | 
+list: copy1.docx | Anna | inserted paragraph break | 
