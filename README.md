@@ -4,7 +4,7 @@ You sent a Word document to several people, and everybody sent back their own co
 
 **Use it here: https://agentoprimus.github.io/merge-word-reviews.html** (free, nothing to install, your files are not uploaded). To use it offline, save that page: it is a single file.
 
-> **Experimental.** Checked with automatic tests, LibreOffice and Microsoft's file checker (Open XML SDK). In Microsoft Word itself, only the small example has been opened so far: no warning, and all changes and comments were there. Keep all copies, and check the result before you rely on it.
+> **Experimental.** Checked with automatic tests, LibreOffice and Microsoft's file checker (Open XML SDK). Four merged files, with up to 127 changes and 21 comments, were also opened in Microsoft Word: no warnings. Keep all copies, and check the result before you rely on it.
 
 ## How it works
 
