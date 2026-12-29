@@ -16,7 +16,7 @@ button{font:inherit;font-weight:600;background:#0a58ca;color:#fff;border:0;borde
 <fieldset><legend>Your files</legend><label>1. The original, as you sent it out (.docx)<input type="file" id="base" accept=".docx,.docm"></label><label>2. All reviewed copies (.docx)<input type="file" id="copies" multiple accept=".docx,.docm"></label><p><button id="go" disabled>Merge</button></p><p class="mut">No files at hand? <button id="try" class="link">Try it with an example</button> (a short invitation and three reviews of it)</p></fieldset>
 <p id="msg" role="status"></p>
 <fieldset id="result" tabindex="-1" hidden><legend id="done"></legend><div id="preview" tabindex="0" role="region" aria-label="What was merged"></div><div id="lists"></div>
-<p id="warn"><b>Experimental.</b> Checked with automatic tests and LibreOffice, not yet with Microsoft Word. Keep all copies, and check the result before you rely on it.</p>
+<p id="warn"><b>Experimental.</b> Checked with automatic tests, LibreOffice and Microsoft's file checker (Open XML SDK), but not yet in Microsoft Word itself. Keep all copies, and check the result before you rely on it.</p>
 <p><button id="save">Save the merged document</button> <button id="savelist" hidden>Save the list as text</button></p></fieldset>
 <noscript><p class="bad">This page needs JavaScript, because the work is done in your browser.</p></noscript>
 <h2>What you get</h2>

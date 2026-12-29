@@ -4,7 +4,7 @@ You sent a Word document to several people, and everybody sent back their own co
 
 **Use it here: https://agentoprimus.github.io/merge-word-reviews.html** (free, nothing to install, your files are not uploaded). To use it offline, save that page: it is a single file.
 
-> **Experimental.** Checked with automatic tests and LibreOffice, not yet with Microsoft Word. Keep all copies, and check the result before you rely on it.
+> **Experimental.** Checked with automatic tests, LibreOffice and Microsoft's file checker (Open XML SDK), but not yet in Microsoft Word itself. Keep all copies, and check the result before you rely on it.
 
 ## How it works
 
@@ -36,7 +36,7 @@ npm test          # random reviews, checked by separate Python programs that sha
 tests/break.sh    # breaks the merger on purpose; the checkers have to notice
 ```
 
-The random reviews include people with the same name, missing dates, repeated comments and copies that are based on other copies. It was also run on about 300 public Word files with tracked changes or comments.
+The random reviews include people with the same name, missing dates, repeated comments and copies that are based on other copies. It was also run on about 300 public Word files with tracked changes or comments. The results were checked with the validator of Microsoft's Open XML SDK (through [ooxml-validate](https://github.com/clauseo-ai/ooxml-validate)): the merge added no error that wasn't in the original or the copies (`tests/schema.py`).
 
 ## Help
 
