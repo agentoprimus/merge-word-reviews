@@ -1,4 +1,5 @@
 import { open, merge } from './merge.mjs';
+import { example } from './example.mjs';
 const $ = id => document.getElementById(id), el = (t, txt) => { const e = document.createElement(t); if (txt != null) e.textContent = txt; return e; }, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 let result = null, base = null, copies = [], run = 0;
 const say = (m, bad) => { $('msg').textContent = m; $('msg').className = bad ? 'bad' : ''; };
@@ -11,6 +12,7 @@ function choose(files) { // dropped files: one goes to the first empty place
 }
 $('base').onchange = e => { base = e.target.files[0] || null; changed(); }; $('copies').onchange = e => { copies = [...e.target.files].filter(f => !temporary(f)); changed(); };
 for (const t of ['dragover', 'drop']) addEventListener(t, e => { if (e.target.type === 'file') return; e.preventDefault(); if (t === 'drop') choose(e.dataTransfer.files); });
+$('try').onclick = () => { const e = example(), file = ([name, bytes]) => new File([bytes], name); base = null; copies = []; choose([file(e.base)]); choose(e.copies.map(file)); $('go').click(); };
 $('go').onclick = async () => {
   changed(); const mine = run; $('go').disabled = true; say('Working…'); await new Promise(r => setTimeout(r, 30));
   try {

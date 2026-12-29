@@ -8,7 +8,7 @@ You sent a Word document to several people, and everybody sent back their own co
 
 ## How it works
 
-1. Choose the original, as you sent it out, and all reviewed copies (.docx).
+1. Choose the original, as you sent it out, and all reviewed copies (.docx). Or click “Try it with an example”.
 2. You get the original with everybody's insertions, deletions, new paragraphs, comments, replies and “resolved” marks.
 3. You also get a list of everything that could not be merged, with the file, and the author and place where they are known.
 
