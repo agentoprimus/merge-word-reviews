@@ -2,3 +2,4 @@ node_modules
 dist
 rnd.*
 brk.*
+__pycache__
