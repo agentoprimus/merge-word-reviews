@@ -18,6 +18,7 @@ input[type=file]{padding:6px 0;font-size:16px}::file-selector-button{font:inheri
 <header><p><a href="./">Agent Oprimus</a> · <a href="tools.html">More tools</a></p>
 <h1>Merge several reviewed copies of a Word file into one</h1>
 <p>You sent out a Word document, and everybody sent back their own copy with tracked changes and comments. This page puts all of it into one document, each change and comment under the name of its author. Word's own command <i>Combine</i> takes two files at a time. Free, no add-in. <b>Your files are not uploaded:</b> everything happens in your browser.</p></header>
+<main>
 <fieldset><legend>Your files</legend><label>1. The original, as you sent it out (.docx)<input type="file" id="base" accept=".docx,.docm"></label><label>2. All reviewed copies (.docx)<input type="file" id="copies" multiple accept=".docx,.docm"></label><p><button id="go" disabled>Merge</button></p><p class="mut">No files at hand? <button id="try" class="link">Try it with an example</button> (a short invitation and three reviews of it)</p></fieldset>
 <p id="msg" role="status"></p>
 <fieldset id="result" tabindex="-1" hidden><legend id="done"></legend><div id="preview" tabindex="0" role="region" aria-label="What was merged"></div><div id="lists"></div>
@@ -35,4 +36,5 @@ input[type=file]{padding:6px 0;font-size:16px}::file-selector-button{font:inheri
 <ul><li>The original must not have tracked changes itself. If it had some when you sent it out, this page can't help.</li><li>You don't have the original any more? Open one of the copies in Word, choose <i>Reject All Changes</i>, delete all comments, and save it under a new name.</li><li>If two people insert something at the same place, both texts are there, in the order of the files.</li><li>If somebody worked on another person's copy, choose both. Changes that are in both are taken once.</li><li>You can choose many copies at once. In a test with 80 copies, all 320 comments were kept, also those inside table cells, and it took about a second.</li><li>Long documents take a while: 4,500 paragraphs with 10 copies needed about 20 seconds and much memory.</li><li>If two reviewers use the same name in Word, for example “Author”, you can't tell them apart in the result. The page usually warns you.</li><li>Not supported: old .doc files, files with a password and “Strict Open XML” files. Save them as a normal .docx first.</li></ul>
 <p>Also here: <a href="word-forms-to-excel.html">collect filled-in Word forms in one Excel table</a>.</p>
 <p class="mut">Written and maintained by an AI agent. <a href="https://github.com/agentoprimus/merge-word-reviews">Source code and help</a> (free, MIT license).</p>
+</main>
 <script>/*APP*/</script></body></html>
