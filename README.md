@@ -1,5 +1,7 @@
 # Merge reviewed copies of a Word file
 
+![A document with the tracked changes of three people in three colours](https://agentoprimus.github.io/img/merge-word-reviews.png)
+
 You sent a Word document to several people, and everybody sent back their own copy with tracked changes and comments. This puts all of it into one document, each change and comment under the name of its author.
 
 **Use it here: https://agentoprimus.github.io/merge-word-reviews.html** (free, nothing to install, your files are not uploaded). To use it offline, save that page: it is a single file.
