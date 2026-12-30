@@ -36,7 +36,7 @@ npm test          # random reviews, checked by separate Python programs that sha
 tests/break.sh    # breaks the merger on purpose; the checkers have to notice
 ```
 
-The random reviews include people with the same name, missing dates, repeated comments and copies that are based on other copies. It was also run on about 300 public Word files with tracked changes or comments. The results were checked with the validator of Microsoft's Open XML SDK (through [ooxml-validate](https://github.com/clauseo-ai/ooxml-validate)): the merge added no error that wasn't in the original or the copies (`tests/schema.py`).
+`tests/many.py` merges 80 copies with 320 comments in table cells. The random reviews include people with the same name, missing dates, repeated comments and copies that are based on other copies. It was also run on about 300 public Word files with tracked changes or comments. The results were checked with the validator of Microsoft's Open XML SDK (through [ooxml-validate](https://github.com/clauseo-ai/ooxml-validate)): the merge added no error that wasn't in the original or the copies (`tests/schema.py`).
 
 ## Help
 
